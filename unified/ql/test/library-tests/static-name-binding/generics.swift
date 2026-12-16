@@ -11,8 +11,8 @@ func testGenericEnum() {
 class GenericClass<
     T  // name=GenericClass.T_alias
 > {
-    typealias T = T  // $ MISSING: access=GenericClass.T_alias $ SPURIOUS: access=GenericClass.T
-    typealias X = T  // $ MISSING: access=GenericClass.T_alias $ SPURIOUS: access=GenericClass.T
+    typealias T = T  // $ access=GenericClass.T_alias
+    typealias X = T  // $ access=GenericClass.T_alias
 }
 
 func testGenericClass(_: GenericClass<Int>.T) {}  // $ access=GenericClass access=Int access=GenericClass.T
